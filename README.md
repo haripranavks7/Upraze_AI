@@ -1,4 +1,4 @@
-# How we are ? Why do you need us ? what is satisfied ?
+# who we are ? Why do you need us ? what is satisfied ?
 
 # Upraze.in
 
