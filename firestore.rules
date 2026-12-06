@@ -1,0 +1,76 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null && request.auth.token.firebase.sign_in_provider == 'google.com'; }
+    function ownsNewDocument() { return request.resource.data.authorId == request.auth.uid; }
+    function ownsExistingDocument() { return resource.data.authorId == request.auth.uid; }
+    function shortText(field, max) { return field is string && field.size() > 0 && field.size() <= max; }
+
+    match /brainNotes/{id} {
+      allow read: if signedIn();
+      allow create: if signedIn() && ownsNewDocument() && shortText(request.resource.data.body, 240);
+      allow update, delete: if false;
+    }
+    match /brainQuestions/{id} {
+      allow read: if signedIn();
+      allow create: if signedIn() && ownsNewDocument();
+      allow update, delete: if false;
+    }
+
+    match /confessions/{id} {
+      allow read: if signedIn() && resource.data.expiresAt > request.time;
+      allow create: if signedIn() && ownsNewDocument() && shortText(request.resource.data.body, 500);
+      allow update: if signedIn()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['likes'])
+        && request.resource.data.likes is int
+        && request.resource.data.likes >= 0
+        && (request.resource.data.likes == resource.data.likes + 1 || request.resource.data.likes == resource.data.likes - 1);
+      allow delete: if signedIn() && ownsExistingDocument();
+    }
+    match /confessions/{id}/likes/{userId} {
+      allow read: if signedIn() && userId == request.auth.uid;
+      allow create, delete: if signedIn() && userId == request.auth.uid;
+      allow update: if false;
+    }
+    match /confessions/{id}/replies/{replyId} {
+      allow read: if signedIn();
+      allow create: if signedIn() && ownsNewDocument() && shortText(request.resource.data.body, 280);
+      allow update, delete: if false;
+    }
+
+    match /polls/{id} {
+      // Firestore rules are not query filters. The client queries only active polls;
+      // signed-in access keeps closed polls non-public while allowing that query to run.
+      allow read: if signedIn();
+      allow create: if signedIn() && ownsNewDocument() && shortText(request.resource.data.question, 120);
+      allow update, delete: if false;
+    }
+    match /polls/{id}/votes/{userId} {
+      allow read: if signedIn();
+      allow create: if signedIn() && userId == request.auth.uid
+        && request.resource.data.optionIndex is int
+        && get(/databases/$(database)/documents/polls/$(id)).data.closesAt > request.time;
+      allow update, delete: if false;
+    }
+
+    match /matchRequests/{userId} {
+      allow read, write: if false;
+    }
+
+    match /outings/{id} {
+      allow read: if signedIn();
+      allow create: if signedIn() && ownsNewDocument();
+      allow update, delete: if signedIn() && ownsExistingDocument();
+    }
+    match /games/{id} {
+      allow read: if signedIn();
+      allow create: if signedIn() && ownsNewDocument();
+      allow update, delete: if signedIn() && ownsExistingDocument();
+    }
+    match /marketListings/{id} {
+      allow read: if signedIn();
+      allow create: if signedIn() && ownsNewDocument();
+      allow update, delete: if signedIn() && ownsExistingDocument();
+    }
+  }
+}

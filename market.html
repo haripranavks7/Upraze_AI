@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <meta name="description" content="Student marketplace on Upraze.in.">
+  <title>Marketplace — Upraze.in</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="app-page market-page">
+  <header class="site-header">
+    <a class="brand" href="index.html"><span class="brand-mark">U</span><span>upraze<b>.in</b></span></a>
+    <nav class="desktop-nav"><a href="index.html">Home</a><a href="brain.html">Brain</a><a href="vote.html">Vote</a><a class="active" href="market.html">Market</a></nav>
+    <a class="back-link" href="index.html">← Home</a>
+  </header>
+  <main class="wrap">
+    <section class="page-hero market-hero">
+      <div><span class="eyebrow"><span></span>cash only, campus only</span><h1>Find a new home<br><em>for useful things.</em></h1><p>Student-to-student listings. Ask to contact a seller, agree on a public spot, and exchange in person—no payments through Upraze.in.</p></div>
+      <button class="primary-button" data-modal="market-sell-modal">+ List an item</button>
+    </section>
+    <section class="market-safety"><span>🛡</span><p>Never pay in advance. Verify items in person. Do not share phone numbers or private addresses. Report suspicious listings.</p><button>Report a listing →</button></section>
+    <section class="single-listing">
+      <div class="listing-visual calc">CASIO<br><b>fx-991ES</b><span>✓ working</span></div>
+      <div class="listing-detail">
+        <span class="eyebrow"><span></span>one example listing</span><h2>Casio fx-991ES calculator</h2><b class="listing-price">₹800</b><p>Used for one semester and working perfectly. Includes protective case and battery.</p>
+        <dl><div><dt>Condition</dt><dd>Great</dd></div><div><dt>Category</dt><dd>Academic</dd></div><div><dt>Exchange</dt><dd>Public campus spot</dd></div></dl>
+        <button class="primary-button" data-modal="contact-modal">Request contact <span>→</span></button><small>Seller contact is only revealed after a signed-in student requests it.</small>
+      </div>
+    </section>
+  </main>
+  <dialog id="market-sell-modal" class="modal">
+    <form method="dialog" class="modal-content">
+      <button class="modal-close" aria-label="Close">×</button><span class="eyebrow"><span></span>student marketplace</span><h2>List your item.</h2><p>Listings are manually reviewed. Use an Instagram handle that will be hidden until you approve a request.</p>
+      <label>Item title<input required maxlength="60" placeholder="e.g. Casio calculator"></label>
+      <div class="field-grid"><label>Price (₹)<input required type="number" min="1"></label><label>Condition<select><option>Like new</option><option>Good</option><option>Used</option></select></label></div>
+      <div class="moderation-box"><b>Photos are unavailable in no-cost mode.</b><br><small>Firebase Storage requires a billing-enabled plan. Add clear specs and your contact handle instead.</small></div>
+      <label>Instagram handle<input required maxlength="60" placeholder="@yourhandle"></label><label>Specs & description<textarea required maxlength="500" placeholder="Add condition, specifications, and what is included."></textarea></label><button class="primary-button wide" value="submit">Send for review <span>→</span></button>
+    </form>
+  </dialog>
+  <dialog id="contact-modal" class="modal"><form method="dialog" class="modal-content"><button class="modal-close" aria-label="Close">×</button><span class="eyebrow"><span></span>contact request</span><h2>Keep it safe.</h2><p>The seller receives a request first. Their Instagram handle is revealed only if they accept. Please meet in a public campus location; Upraze.in never handles a payment.</p><button class="primary-button wide" value="submit">Request seller contact <span>→</span></button></form></dialog>
+  <div class="toast" id="toast" role="status"></div>
+  <script type="module" src="app.js?v=4"></script>
+</body>
+</html>
